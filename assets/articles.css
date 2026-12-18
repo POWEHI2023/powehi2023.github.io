@@ -1,0 +1,33 @@
+.post .bar{position:static}
+.paper{max-width:740px;width:88%;margin:clamp(46px,7vw,125px) auto}
+.paper h1{font-size:clamp(54px,6.4vw,96px);letter-spacing:-.032em;margin:22px 0 42px}
+.paper p{color:#d2d4db;font-size:clamp(17px,1.32vw,20px);line-height:1.82;margin:20px 0}
+.paper h2{font-size:clamp(37px,3.4vw,50px);letter-spacing:-.018em;margin:64px 0 22px}
+.paper h3{font-size:39px;margin-top:10px}
+.paper aside,.next{padding-block:30px;margin-top:48px;border-top:1px solid var(--line)}
+.paper aside h2{font:500 12px DM,sans-serif;text-transform:uppercase;letter-spacing:.16em;margin:0 0 24px}
+.paper aside a,.next{color:var(--gold);display:block}
+.paper aside .ic,.next .ic{display:inline-block;vertical-align:middle;margin-left:6px}
+.paper aside a{margin:12px 0}
+.paper aside a:hover{text-decoration:underline}
+.next small{color:var(--body)}
+.formula{font:clamp(22px,3vw,36px) var(--serif);text-align:center;color:var(--gold);padding:26px 0}
+.experiment{background:#10131a;border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3.5vw,44px);margin:36px 0}
+.experiment .eyebrow{margin-bottom:32px}
+.experiment label,.barline>div{display:flex;justify-content:space-between;align-items:center;font-size:15px;margin-top:16px}
+.experiment input[type=range]{width:100%;min-height:28px;margin:4px 0}
+.experiment output,.barline b{font-weight:500;font-variant-numeric:tabular-nums;color:var(--gold)}
+.experiment small{color:#adb2bf;font-size:13px}
+.experiment #value{font-size:17px;line-height:1.5;color:var(--title);margin:24px 0 12px}
+#plot{margin-top:28px;padding-top:15px;border-top:1px solid var(--line)}
+.barline .track{height:7px;background:#282e39;overflow:hidden;border-radius:9px;margin-top:10px}
+.barline .track div{height:100%;border-radius:9px;background:var(--gold);transition:width .15s}
+.barline:last-child .track div{background:#a0bed5}
+.trace{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:16px}
+.trace span,.passage{background:#242c38;padding:8px;text-align:center;border-radius:4px}
+.trace small{display:block}
+.trace .hit,.passage.hit{background:#f3bb8933;color:var(--gold)}
+.passage{text-align:left;margin-top:6px;padding:12px 16px}
+.experiment .toggle{justify-content:flex-start;gap:10px;cursor:pointer}
+.toggle input{width:18px;height:18px}
+@media(max-width:600px){.trace{grid-template-columns:repeat(5,1fr)}.barline>div{font-size:13px}.paper .eyebrow{font-size:10px}.paper .eyebrow span{width:18px}}
