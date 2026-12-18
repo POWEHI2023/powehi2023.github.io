@@ -1,9 +1,10 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090a0e"><title>Austrini — AI systems</title>
 <meta name="description" content="Notes and projects on inference, storage and retrieval. Explore a real-time black hole and read interactive engineering essays."><link rel="canonical" href="https://powehi2023.github.io/"><meta property="og:title" content="Austrini — AI systems"><meta property="og:description" content="Notes and projects on inference, storage and retrieval. Explore a real-time black hole and read interactive engineering essays."><meta property="og:image" content="https://powehi2023.github.io/assets/social.jpg"><meta property="og:url" content="https://powehi2023.github.io/"><link rel="icon" href="assets/mark.svg"><link rel="alternate" type="application/rss+xml" title="Austrini" href="feed.xml">
-<link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/site.css"></head>
+<link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/site.css"><link rel="preload" href="assets/plasma.webp" as="image"></head>
 <body id="top"><a class="skip" href="#blog">Skip to writing</a>
 <header class="bar wrap"><a class="brand" href="#top" aria-label="Austrini home"><svg viewBox="0 0 46 40" width="46" height="40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g transform="translate(23 20) rotate(-25)" stroke="#fac291"><ellipse rx="22.6" ry="6.9" stroke-width="1.35"/><circle r="13.5" stroke-width="1.45" stroke-dasharray="52 9 17 7"/></g><path d="M23 7C24.2 17.4 25.6 18.8 34.5 20 25.6 21.2 24.2 22.6 23 33 21.8 22.6 20.4 21.2 11.5 20 20.4 18.8 21.8 17.4 23 7" fill="#ffdbb1"/><circle cx="42" cy="10.6" r="2.5" fill="#fac291"/></svg>Austrini</a><nav class="nav" aria-label="Main navigation"><a class="selected" href="#top">Home</a><a href="#blog">Blog</a><a href="#projects">Projects</a><a href="#about">About</a></nav>
 <a class="repo" href="https://github.com/POWEHI2023" target="_blank" rel="noopener">GitHub <svg class="ic east" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></header>
+
 <main>
 <section class="hero" aria-label="Introduction">
 <div id="scene"><canvas id="stars"></canvas><div id="poster"></div><canvas id="sky"></canvas></div>
@@ -22,13 +23,354 @@
 <div id="settings" hidden><label>Inclination <input id="tilt" type="range" min=".026" max="1.39" step=".002" value=".1"><output id="degrees">6°</output></label>
 <label>Zoom <input id="zoom" type="range" min=".62" max="1.58" step=".01" value="1"><output id="factor">1.00×</output></label></div>
 </section>
+
 <section class="wrap area" id="blog">
 <div class="section-title"><div><div class="eyebrow"><span></span>Blog</div><h2>Technical notes</h2></div>
 <a href="feed.xml" class="secondary">RSS feed <svg class="ic east" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
-<div class="rows"><a class="row" href="blog/speculative-decoding/"><svg class="diagram" viewBox="0 0 64 38" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="10" y="25" width="8" height="8" opacity="0.42" rx="1"/><rect x="10" y="13" width="8" height="8" opacity="1" rx="1"/><rect x="22" y="25" width="8" height="8" opacity="0.42" rx="1"/><rect x="22" y="13" width="8" height="8" opacity="1" rx="1"/><rect x="22" y="1" width="8" height="8" opacity="0.42" rx="1"/><rect x="34" y="25" width="8" height="8" opacity="1" rx="1"/><rect x="34" y="13" width="8" height="8" opacity="1" rx="1"/><rect x="34" y="1" width="8" height="8" opacity="1" rx="1"/><rect x="46" y="25" width="8" height="8" opacity="0.42" rx="1"/><rect x="46" y="13" width="8" height="8" opacity="1" rx="1"/><rect x="46" y="1" width="8" height="8" opacity="0.42" rx="1"/></svg><div class="summary"><small>Inference</small><h3>When does a longer draft actually help?</h3><p>A cost model for speculative decoding, from accepted tokens to the time spent moving KV blocks.</p></div><span class="duration">4 min read</span><svg class="ic east" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="row" href="blog/embedding-traffic/"><svg class="diagram" viewBox="0 0 64 38" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 9h10q12 0 18 10t18 10h10M4 29h10q12 0 18-10T50 9h10"/><circle cx="28" cy="14" r="3"/><circle cx="42" cy="11" r="3"/></svg><div class="summary"><small>Ascend NPU</small><h3>Which device should fetch the embedding?</h3><p>Follow an embedding row from host memory to a local or remote NPU and count the bytes on each link.</p></div><span class="duration">3 min read</span><svg class="ic east" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="row" href="blog/index-reads/"><svg class="diagram" viewBox="0 0 64 38" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 8h18v20h14M6 28h18V8h14M38 28h20M38 8h20"/><rect x="6" y="5" width="11" height="6"/><rect x="6" y="25" width="11" height="6"/><path d="M43 4v8m5-8v8m5-8v8m-10 12v8m5-8v8m5-8v8"/></svg><div class="summary"><small>KV storage</small><h3>How many reads does one key cost?</h3><p>A walk through a partitioned index, with a cache small enough to reason about by hand.</p></div><span class="duration">3 min read</span><svg class="ic east" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="row" href="blog/retrieval/"><svg class="diagram" viewBox="0 0 64 38" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6h14c12 0 14 24 28 24h14M4 30h14C30 30 32 6 46 6h14M4 18h56"/><circle cx="50" cy="6" r="3"/></svg><div class="summary"><small>Agentic RAG</small><h3>The right passage ranked fifth</h3><p>Separate a recall problem from a ranking problem with one small retrieval trace.</p></div><span class="duration">3 min read</span><svg class="ic east" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></section><section class="wrap area" id="projects"><div class="section-title"><div><div class="eyebrow"><span></span>Code</div><h2>Selected projects</h2></div></div><a class="project" href="https://gitcode.com/Austrini/FusedDynamicEmbeddingKernel" rel="noopener" target="_blank"><div class="project-name"><small>01</small><h3>Fused Dynamic Embedding Kernel</h3></div><div><p>A two-NPU demo that dispatches embedding requests, looks up sharded rows, and sends the results back.</p><span>Ascend CANN · C++</span></div><span class="source">GitCode <svg class="ic east" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a><a class="project" href="https://gitcode.com/Austrini/ascend_dynamicemb" rel="noopener" target="_blank"><div class="project-name"><small>02</small><h3>Ascend Dynamic Embedding</h3></div><div><p>A dynamic embedding store for Ascend NPUs with a TorchRec integration. Tables can grow as new keys arrive.</p><span>TorchRec · Ascend</span></div><span class="source">GitCode <svg class="ic east" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a><a class="project" href="https://gitcode.com/Austrini/hixl_hccl_benchmark" rel="noopener" target="_blank"><div class="project-name"><small>03</small><h3>HCCL & HIXL Benchmark</h3></div><div><p>Two communication drivers share a timing and validation harness, keeping each transport’s setup independent.</p><span>C++ · Python</span></div><span class="source">GitCode <svg class="ic east" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a><a class="project" href="https://github.com/POWEHI2023/RingBuffer" rel="noopener" target="_blank"><div class="project-name"><small>04</small><h3>RingBuffer</h3></div><div><p>A fixed-capacity circular buffer in C++ with move insertion and separate atomic insert and pop operations.</p><span>C++</span></div><span class="source">GitHub <svg class="ic east" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></section>
+<div class="rows"><a class="row" href="blog/speculative-decoding/"><svg class="diagram" viewBox="0 0 64 38" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="10" y="25" width="8" height="8" opacity="0.42" rx="1"/><rect x="10" y="13" width="8" height="8" opacity="1" rx="1"/><rect x="22" y="25" width="8" height="8" opacity="0.42" rx="1"/><rect x="22" y="13" width="8" height="8" opacity="1" rx="1"/><rect x="22" y="1" width="8" height="8" opacity="0.42" rx="1"/><rect x="34" y="25" width="8" height="8" opacity="1" rx="1"/><rect x="34" y="13" width="8" height="8" opacity="1" rx="1"/><rect x="34" y="1" width="8" height="8" opacity="1" rx="1"/><rect x="46" y="25" width="8" height="8" opacity="0.42" rx="1"/><rect x="46" y="13" width="8" height="8" opacity="1" rx="1"/><rect x="46" y="1" width="8" height="8" opacity="0.42" rx="1"/></svg><div class="summary"><small>Inference</small><h3>When does a longer draft actually help?</h3><p>A cost model for speculative decoding, from accepted tokens to the time spent moving KV blocks.</p></div><span class="duration">4 min read</span><svg class="ic east" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="row" href="blog/embedding-traffic/"><svg class="diagram" viewBox="0 0 64 38" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 9h10q12 0 18 10t18 10h10M4 29h10q12 0 18-10T50 9h10"/><circle cx="28" cy="14" r="3"/><circle cx="42" cy="11" r="3"/></svg><div class="summary"><small>Ascend NPU</small><h3>Which device should fetch the embedding?</h3><p>Follow an embedding row from host memory to a local or remote NPU and count the bytes on each link.</p></div><span class="duration">3 min read</span><svg class="ic east" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="row" href="blog/index-reads/"><svg class="diagram" viewBox="0 0 64 38" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 8h18v20h14M6 28h18V8h14M38 28h20M38 8h20"/><rect x="6" y="5" width="11" height="6"/><rect x="6" y="25" width="11" height="6"/><path d="M43 4v8m5-8v8m5-8v8m-10 12v8m5-8v8m5-8v8"/></svg><div class="summary"><small>KV storage</small><h3>How many reads does one key cost?</h3><p>A walk through a partitioned index, with a cache small enough to reason about by hand.</p></div><span class="duration">3 min read</span><svg class="ic east" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="row" href="blog/retrieval/"><svg class="diagram" viewBox="0 0 64 38" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6h14c12 0 14 24 28 24h14M4 30h14C30 30 32 6 46 6h14M4 18h56"/><circle cx="50" cy="6" r="3"/></svg><div class="summary"><small>Agentic RAG</small><h3>The right passage ranked fifth</h3><p>Separate a recall problem from a ranking problem with one small retrieval trace.</p></div><span class="duration">3 min read</span><svg class="ic east" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></section>
+<section class="wrap area" id="projects"><div class="section-title"><div><div class="eyebrow"><span></span>Code</div><h2>Selected projects</h2></div></div><a class="project" href="https://gitcode.com/Austrini/FusedDynamicEmbeddingKernel" rel="noopener" target="_blank"><div class="project-name"><small>01</small><h3>Fused Dynamic Embedding Kernel</h3></div><div><p>A two-NPU demo that dispatches embedding requests, looks up sharded rows, and sends the results back.</p><span>Ascend CANN · C++</span></div><span class="source">GitCode <svg class="ic east" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a><a class="project" href="https://gitcode.com/Austrini/ascend_dynamicemb" rel="noopener" target="_blank"><div class="project-name"><small>02</small><h3>Ascend Dynamic Embedding</h3></div><div><p>A dynamic embedding store for Ascend NPUs with a TorchRec integration. Tables can grow as new keys arrive.</p><span>TorchRec · Ascend</span></div><span class="source">GitCode <svg class="ic east" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a><a class="project" href="https://gitcode.com/Austrini/hixl_hccl_benchmark" rel="noopener" target="_blank"><div class="project-name"><small>03</small><h3>HCCL & HIXL Benchmark</h3></div><div><p>Two communication drivers share a timing and validation harness, keeping each transport’s setup independent.</p><span>C++ · Python</span></div><span class="source">GitCode <svg class="ic east" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a><a class="project" href="https://github.com/POWEHI2023/RingBuffer" rel="noopener" target="_blank"><div class="project-name"><small>04</small><h3>RingBuffer</h3></div><div><p>A fixed-capacity circular buffer in C++ with move insertion and separate atomic insert and pop operations.</p><span>C++</span></div><span class="source">GitHub <svg class="ic east" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></section>
+
 <section class="wrap area" id="about"><div class="bio"><div class="eyebrow"><span></span>About</div><h2>Hi, I’m <em>Austrini.</em></h2>
 <p>I work on speculative decoding, from drafting strategies to inference kernels, KV cache reuse and graph scheduling. On Ascend NPUs, I’m interested in how embedding tables can span host memory and multiple devices.</p>
 <p>My storage work focuses on key–value indexes. In retrieval systems, I’m interested in what an agent can solve once the right passage reaches its context.</p>
 <div class="links"><a class="outside" href="https://github.com/POWEHI2023" target="_blank" rel="noopener">GitHub<svg class="ic east" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="outside" href="https://gitcode.com/Austrini" target="_blank" rel="noopener">GitCode<svg class="ic east" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div>
 <figure><blockquote>“The starry heavens above<br><em>and the moral law within.”</em></blockquote><figcaption>Immanuel Kant</figcaption></figure></section>
-</main><footer class="wrap"><span>© Austrini</span><a href="feed.xml">RSS</a><a class="outside" href="https://github.com/POWEHI2023" target="_blank" rel="noopener">GitHub<svg class="ic east" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="outside" href="https://gitcode.com/Austrini" target="_blank" rel="noopener">GitCode<svg class="ic east" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="#top" aria-label="Back to top"><svg class="ic top" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V4m-7 7 7-7 7 7"/></svg></a></footer><script type="module" src="assets/home.js"></script></body></html>
+
+</main><footer class="wrap"><span>© Austrini</span><a href="feed.xml">RSS</a><a class="outside" href="https://github.com/POWEHI2023" target="_blank" rel="noopener">GitHub<svg class="ic east" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="outside" href="https://gitcode.com/Austrini" target="_blank" rel="noopener">GitCode<svg class="ic east" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="#top" aria-label="Back to top"><svg class="ic top" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V4m-7 7 7-7 7 7"/></svg></a></footer><script type="module">
+// A Schwarzschild disk as seen by a distant observer. A radius table lets
+// the fragment shader trace different views without integrating every frame.
+const tau = Math.PI * 2
+const clamp = (x,a,b) => Math.max(a,Math.min(b,x))
+const cols=1024, rows=1024
+function rayTable(){
+  const a=new Uint8Array(cols*rows*2), step=Math.PI*3/(rows-1)
+  for(let x=0;x<cols;x++){
+    const q=3.5*x/(cols-1)-1, b=Math.max(.01,1+q*Math.abs(q))*Math.sqrt(27)
+    let u=0,v=1/b
+    for(let y=0;y<rows;y++){
+      const n=(y*cols+x)*2,k=Math.round(65535*Math.min(1,u*2))
+      a[n]=k>>8; a[n+1]=k&255
+      // Inverse radial coordinate in units of GM/c².
+      const mid=u+v*step*.5, dv=3*u*u-u
+      u+=step*(v+dv*step*.5); v+=step*mid*(3*mid-1)
+      if(u>=.5){for(let j=y+1;j<rows;j++){const m=2*(j*cols+x);a[m]=255;a[m+1]=255}break}
+      if(u<0)break
+    }
+  }
+  return a
+}
+
+const vertex=`#version 300 es
+void main(){
+  vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);
+  gl_Position=vec4(2.*p-1.,0,1);
+}`
+const fragment=`#version 300 es
+precision highp float;
+uniform sampler2D rays, plasma;
+uniform vec4 view;
+uniform vec3 eye;
+out vec4 color;
+const float PI=3.141592653589793;
+float bell(float d){return exp(-d*d);}
+float disk(float t,float nr,float speed){
+  float az=t+eye.z*speed;
+  float val=textureLod(plasma,vec2(az,nr),0.12).r;
+  return min(5.5,tan(val*1.50)*1.18);
+}
+void main(){
+  vec2 pt=(gl_FragCoord.xy-view.xy)/view.z;
+  float c=cos(view.w),s=sin(view.w);
+  vec2 p=mat2(c,-s,s,c)*pt;
+  float d=max(.0001,length(p)),x=p.x/d,y=p.y/d;
+  float b=(1.+sign(d-1.)*sqrt(abs(d-1.)))/3.5;
+  float inc=eye.x,ci=cos(inc);
+  float phi=atan(sin(inc),-ci*y);
+  float v=0., haze=0., occ=1.;
+  float width=abs(p.y);
+  for(int k=0;k<3;k++){
+    vec2 uv=(vec2(b,phi/(PI*3.))*1023.+.5)/1024.;
+    float inv=dot(textureLod(rays,uv,0.).rg,vec2(256.,1.)/514.);
+    if(inv>.02274 && inv<.211 && b<1.){
+      float r=1./inv, nr=log(r/4.74)/2.25;
+      float t=atan(cos(phi)/ci,sin(phi)*x)/(2.*PI);
+      float boost=pow(1.-.195*x*sqrt(6./r),-2.85);
+      float a=smoothstep(4.74,6.3,r)*(1.-smoothstep(29.,44.,r));
+      float slope=smoothstep(.18,1.18,width*(1.-.7*inc));
+      float power=pow(5.95/r,3.06+2.5*slope);
+      float amp=(1.-.58*smoothstep(.1,.99,width))*a*power*boost*occ*(k==0?1.62:k==1?.59:.26);
+      float speed=pow(7.4/r,1.5);
+      float grain=mix(disk(t,nr,1.),disk(t,nr,2.),clamp(speed-1.,0.,1.));
+      if(speed<1.) grain=mix(disk(t,nr,.22),grain,clamp((speed-.08)*1.09,.08,1.));
+      v+=amp*(.16+.84*grain);
+      haze+=amp;
+      occ*=1.-.59*a*clamp(2.*power,0.,1.);
+    }
+    phi+=PI;
+  }
+  float delta=d-1.;
+  float ring=(.74*bell(delta/.0065)+.17*bell(delta/.024)+.037*bell(delta/.085))*(1.+.43*x);
+  float mist=smoothstep(.91,1.55,d)*(.073*bell(p.y/.68)*bell((d-1.4)/2.25)+.075*bell(p.y/.20)*bell((d-1.)/2.2));
+  mist+=.044*bell((d-1.29)/.39)+.018*bell(delta/.88);
+  float stripe=bell((p.y+.24*sin(inc))/(.096+.28*inc));
+  mist+=.087*stripe*bell(p.x/2.38);
+  float luminance=v+ring+mist+.30*haze;
+  float dust=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.005837))))-.5;
+  vec3 light=vec3(1.,.994,.975)*(1.-exp(-luminance*vec3(1.94,1.12,.58)));
+  light+=dust*.028*smoothstep(.01,.26,luminance);
+  float mask=1.-smoothstep(.977,1.12,d);
+  float limb=smoothstep(-3.68,-1.48,pt.x);
+  float fade=mix(limb,1.,eye.y);
+  color=vec4(light*fade+vec3(.003,.006,.012)*mask,max(mask,min(1.,luminance*.8)*fade));
+}`
+
+function renderer(canvas,grain){
+  const gl=canvas.getContext('webgl2',{alpha:true,premultipliedAlpha:true,antialias:false,depth:false,powerPreference:'low-power'})
+  const table=rayTable()
+  if(!gl)return software(canvas,grain,table)
+  const program=gl.createProgram()
+  for(const [type,src] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]]){
+    const sh=gl.createShader(type)
+    gl.shaderSource(sh,src);gl.compileShader(sh)
+    if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh))
+    gl.attachShader(program,sh)
+  }
+  gl.linkProgram(program)
+  if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program))
+  gl.useProgram(program)
+  const uniform=name=>gl.getUniformLocation(program,name)
+  for(const [i,name] of ['rays','plasma'].entries()){
+    gl.activeTexture(gl.TEXTURE0+i)
+    const tex=gl.createTexture(), target=gl.TEXTURE_2D
+    gl.bindTexture(target,tex)
+    gl.texParameteri(target,gl.TEXTURE_WRAP_S,i?gl.REPEAT:gl.CLAMP_TO_EDGE)
+    gl.texParameteri(target,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)
+    gl.texParameteri(target,gl.TEXTURE_MAG_FILTER,gl.LINEAR)
+    gl.texParameteri(target,gl.TEXTURE_MIN_FILTER,gl.LINEAR)
+    if(i) gl.texImage2D(target,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,grain)
+    else gl.texImage2D(target,0,gl.RG8,cols,rows,0,gl.RG,gl.UNSIGNED_BYTE,table)
+    gl.uniform1i(uniform(name),i)
+  }
+  const view=uniform('view'),eye=uniform('eye')
+  return {gpu:true,draw({x,y,r,angle,tilt,full,phase}){
+    gl.viewport(0,0,canvas.width,canvas.height)
+    gl.uniform4f(view,x,canvas.height-y,r,angle)
+    gl.uniform3f(eye,tilt,full,phase)
+    gl.drawArrays(gl.TRIANGLES,0,3)
+  }}
+}
+
+// Low resolution CPU ray tracing for browsers without WebGL. Geometry stays
+// cached while the gas flows, then changes when the observer moves.
+function software(canvas,grain,table){
+  const ctx=canvas.getContext('2d'), map=document.createElement('canvas')
+  map.width=768;map.height=1728
+  const g=map.getContext('2d');g.drawImage(grain,0,0)
+  const tex=g.getImageData(0,0,768,1728).data
+  let last,frame,base,amp,addr
+  return {gpu:false,draw({x,y,r,angle,tilt,phase,full}){
+    const w=canvas.width,h=canvas.height, key=[w,h,x,y,r,angle,tilt,full].join(',')
+    if(key!==last){
+      last=key;frame=ctx.createImageData(w,h)
+      base=new Float32Array(w*h);amp=new Float32Array(w*h);addr=new Int32Array(w*h)
+      let c=Math.cos(angle),s=Math.sin(angle),si=Math.sin(tilt),ci=Math.cos(tilt)
+      for(let j=0,i=0;j<h;j++)for(let k=0;k<w;k++,i++){
+        const u=(k-x)/r,v=(y-j)/r, a=c*u+s*v,b=c*v-s*u,d=Math.hypot(a,b)||.001
+        let phi=Math.atan2(si,-ci*b/d)
+        const col=Math.round((1+Math.sign(d-1)*Math.sqrt(Math.abs(d-1)))*1023/3.5)
+        const edge=d-1
+        base[i]=.66*Math.exp(-((edge/.016)**2))+.057*Math.exp(-((edge/.19)**2))+.09*Math.exp(-((b+.03)**2)*8-a*a*.16)
+        for(let l=0;l<3 && col<1023;l++,phi+=Math.PI){
+          const n=2*(col+1024*Math.round(phi*1023/(3*Math.PI)))
+          const rad=131070/(table[n]*256+table[n+1])
+          if(rad>42||rad<4.85)continue
+          const strength=Math.pow(5.95/rad,3.4+2*clamp(Math.abs(b)-.18,0,1))*clamp((rad-4.85)/1.56,0,1)*(1+.48*a/d)*(l===0?1.64:l===1?.61:.22)
+          if(strength>amp[i]){
+            amp[i]=strength
+            const az=Math.atan2(Math.cos(phi)/ci,Math.sin(phi)*a/d)/tau
+            addr[i]=Math.floor(Math.log(rad/4.74)*768)*768+Math.floor((az+1)*768)%768
+          }
+        }
+        frame.data[i*4+3]=d<1?255:Math.min(255,500*(base[i]+amp[i]))
+      }
+    }
+    let shift=phase*768
+    for(let i=0;i<base.length;i++){
+      if(!frame.data[4*i+3])continue
+      const k=addr[i],u=k%768, offset=(u+shift)%768,v=Math.floor(offset)
+      const l=(k-u+v)*4, f=offset-v
+      let b=base[i]+amp[i]*(.11+1.58*((1-f)*tex[l]+f*tex[l+4])/152)
+      const a=255*255/Math.max(1,frame.data[4*i+3])
+      frame.data[4*i]=a*(1-Math.exp(-b*1.94));frame.data[4*i+1]=a*(1-Math.exp(-b*1.12));frame.data[4*i+2]=a*(1-Math.exp(-b*.58))
+    }
+    ctx.putImageData(frame,0,0)
+  }}
+}
+
+
+const $=s=>document.querySelector(s)
+const hero=$('.hero'), sky=$('#sky'), stars=$('#stars'), surface=$('#surface'), controls=$('.controls')
+const quiet=matchMedia('(prefers-reduced-motion: reduce)')
+let engine, focused=false, active=true, playing=!quiet.matches, phase=0, last=0, id=0, mobile=false
+let x,y,r,dpr,w,h
+const init={angle:.26,tilt:.10,scale:1}
+const camera={...init}
+const pointers=new Map()
+let pinch
+function skyfield(){
+  const c=stars.getContext('2d')
+  const dpi=Math.min(2,devicePixelRatio)
+  stars.width=w*dpi;stars.height=h*dpi
+  c.scale(dpi,dpi)
+  let seed=218
+  function rand(){seed=(seed*16807)%2147483647;return seed/2147483647}
+  function point(u,v,size,intensity){
+    const light=rand()>.74?'255,215,174':'218,227,255'
+    c.beginPath(); c.arc(u,v,size,0,Math.PI*2)
+    c.fillStyle='rgba('+light+','+intensity+')'; c.fill()
+    if(size>1.13){
+      const z=8*size,t=c.createRadialGradient(u,v,0,u,v,z)
+      t.addColorStop(0,'rgba('+light+',.34)');t.addColorStop(1,'rgba('+light+',0)')
+      c.fillStyle=t;c.fillRect(u-z,v-z,z*2,z*2)
+      c.fillStyle='rgba('+light+',.34)';c.fillRect(u-.36,v-z*.65,.72,z*1.3);c.fillRect(u-z*.56,v-.34,z*1.12,.68)
+    }
+  }
+  for(let i=0;i<w*h/660;i++)point(rand()*w,rand()*h,.24+Math.pow(rand(),6)*.96,.22+rand()*.67)
+  for(let i=0;i<w*h/84;i++){
+    const u=rand()*w, v=h*.72-u*.28+(rand()+rand()+rand()-1.5)*h*.4
+    point(u,v,.22+rand()*.36,.12+rand()*.31)
+  }
+}
+function size(){
+ w=hero.clientWidth;h=hero.clientHeight;mobile=w<780
+ x=w*(focused?.5:mobile?.51:.722); y=h*(focused?.50:mobile?.295:.494)
+ r=focused?Math.min(w*.205,h*.248):mobile?Math.min(w*.216,h*.124):Math.min(w*.129,h*.208)
+ dpr=engine?.gpu?Math.min(1.85,devicePixelRatio,Math.sqrt(2200000/(w*h))):Math.min(1,Math.sqrt(220000/(w*h)))
+ sky.width=Math.round(w*dpr);sky.height=Math.round(h*dpr)
+ skyfield();paint()
+}
+function paint(){
+ if(!engine || !active)return
+ const view={x:x*dpr,y:y*dpr,r:r*dpr*camera.scale,angle:camera.angle,tilt:camera.tilt,phase, full:focused||mobile?1:0}
+ engine.draw(view)
+ hero.classList.add('ready')
+}
+function animate(t){
+ id=0
+ if(!active||!playing||document.hidden||!engine)return
+ if(t-last>=(engine.gpu?1000/47:1000/23)){
+  phase+=Math.min(80,t-last)*.000067;last=t;paint()
+ }
+ start()
+}
+function start(){
+ if(active && playing && !document.hidden && !id && engine)id=requestAnimationFrame(animate)
+}
+function label(btn,s){btn.title=s;btn.setAttribute('aria-label',s)}
+function motion(on){
+ playing=on;hero.classList.toggle('paused',!playing)
+ label($('#motion'),playing?'Pause animation':'Play animation')
+ if(playing)start()
+}
+function sync(){
+ $('#degrees').textContent=Math.round(camera.tilt*180/Math.PI)+'°'
+ $('#tilt').value=camera.tilt;$('#zoom').value=camera.scale
+ $('#factor').textContent=camera.scale.toFixed(2)+'×'
+ stars.style.transform='scale(1.06) rotate('+((camera.angle-.26)*.046)+'rad) translateY('+((camera.tilt-.1)*-7)+'px)'
+ paint()
+}
+function reset(){Object.assign(camera,init);sync()}
+function focusMode(open){
+ focused=open
+ document.body.classList.toggle('focus-mode',open)
+ for(let item of document.querySelectorAll('header,.intro,.scrollcue,main > section:not(.hero),footer'))item.inert=open
+ $('#settings').hidden=!open
+ label($('#expand'),open?'Exit full view':'Expand black hole')
+ $('#expand').setAttribute('aria-pressed',String(open))
+ if(open)window.scrollTo({top:0,behavior:'instant'})
+ size();sync()
+ $('#expand').focus({preventScroll:true})
+}
+$('#motion').onclick=()=>motion(!playing)
+$('#reset').onclick=reset
+$('#expand').onclick=()=>focusMode(!focused)
+$('#tilt').oninput=e=>{camera.tilt=+e.target.value;sync()}
+$('#zoom').oninput=e=>{camera.scale=+e.target.value;sync()}
+const distance=()=>{let [a,b]=[...pointers.values()];return Math.hypot(a.x-b.x,a.y-b.y)}
+function zoom(f){camera.scale=clamp(camera.scale*f,.62,1.58);sync()}
+
+function turn(dx,dy){
+ camera.angle=clamp(camera.angle+dx,-1.24,1.24)
+ camera.tilt=clamp(camera.tilt+dy,.026,1.39)
+ sync()
+}
+surface.onpointerdown=e=>{
+ if(e.button!==0)return
+ surface.setPointerCapture(e.pointerId)
+ pointers.set(e.pointerId,{x:e.clientX,y:e.clientY})
+ if(pointers.size===2)pinch=distance()
+ surface.classList.add('grabbing')
+}
+surface.onpointermove=e=>{
+ const old=pointers.get(e.pointerId)
+ if(!old)return
+ pointers.set(e.pointerId,{x:e.clientX,y:e.clientY})
+ if(pointers.size===2){const next=distance();if(pinch)zoom(next/pinch);pinch=next}
+ else turn((e.clientX-old.x)*.004,(e.clientY-old.y)*.004)
+}
+surface.onlostpointercapture=e=>{pointers.delete(e.pointerId);if(!pointers.size)surface.classList.remove('grabbing')}
+surface.addEventListener('wheel',e=>{if(focused&&!e.ctrlKey){e.preventDefault();zoom(Math.exp(-e.deltaY*.001))}},{passive:false})
+surface.onkeydown=e=>{
+ const key=e.key
+ const actions={ArrowRight:()=>turn(.07,0),ArrowLeft:()=>turn(-.07,0),ArrowDown:()=>turn(0,.06),ArrowUp:()=>turn(0,-.06),'+':()=>zoom(1.1),'-':()=>zoom(.91),Home:reset,' ':()=>motion(!playing),Enter:()=>focusMode(!focused)}
+ if(Object.hasOwn(actions,key)){e.preventDefault();actions[key]()}
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&focused)focusMode(false)})
+new ResizeObserver(size).observe(hero)
+new IntersectionObserver(([e])=>{active=e.isIntersecting;if(active){paint();start()}}).observe(hero)
+document.addEventListener('visibilitychange',start)
+quiet.addEventListener('change',e=>motion(!e.matches))
+motion(playing);size()
+async function initialize(){
+ let grain=new Image()
+ grain.src=new URL('assets/plasma.webp',document.baseURI)
+ try { await grain.decode() }
+ catch {
+   // Keep the orbit controls working if the fine disk texture is offline.
+   grain=document.createElement('canvas')
+   grain.width=768;grain.height=1728
+   let c=grain.getContext('2d'),pixels=c.createImageData(768,1728),state=0x7f4a7
+   const rnd=()=>{state=(state*1664525+1013904223)>>>0;return state/4294967296}
+   for(let j=0;j<1728;j++){
+     const opacity=0.52+0.9*rnd()
+     for(let i=0;i<768;i++){
+       let idx=4*(j*768+i)
+       const f=opacity*(.22+.22*Math.sin(j*1.8+Math.cos(i*.0327+j*.06)*3)+.10*Math.cos(i*.06545+j*1.21)+.34*rnd())
+       pixels.data[idx]=pixels.data[idx+1]=pixels.data[idx+2]=Math.max(24,Math.min(246,238*f))
+       pixels.data[idx+3]=255
+     }
+   }
+   c.putImageData(pixels,0,0)
+ }
+ engine=renderer(sky,grain)
+ size();sync();start()
+}
+sky.addEventListener('webglcontextlost',e=>{e.preventDefault();engine=null;hero.classList.remove('ready')})
+sky.addEventListener('webglcontextrestored',initialize)
+initialize().catch(e=>{console.warn(e);controls.hidden=true})
+
+const links=[...document.querySelectorAll('.nav a')]
+function scroll(){
+ if(focused)return
+ let selected=links[0]
+ for(const link of links){
+  if($(link.hash)?.getBoundingClientRect().top<innerHeight*.4)selected=link
+ }
+ links.forEach(link=>link.classList.toggle('selected',link===selected))
+ if(!quiet.matches)$('#scene').style.transform='translateY('+Math.min(scrollY*.19,160)+'px)'
+}
+document.addEventListener('scroll',scroll,{passive:true});scroll()
+const reveal=new IntersectionObserver(entries=>{for(let el of entries)if(el.isIntersecting){el.target.classList.add('seen');reveal.unobserve(el.target)}},{threshold:.04})
+if(!quiet.matches)document.querySelectorAll('.row,.project').forEach(el=>{el.classList.add('reveal');reveal.observe(el)})
+
+</script></body></html>

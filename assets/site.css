@@ -153,3 +153,17 @@ input{accent-color:var(--gold)}
 @media(max-width:380px){.brand{font-size:18px}.nav{gap:12px}.identity p{font-size:14px}.actions{gap:16px}.primary,.secondary{font-size:13px}.repo{display:none}.section-title .secondary{font-size:12px;gap:2px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
 
+
+.paused .scrollcue span:after{animation-play-state:paused}
+@media(max-width:779px) and (max-height:740px){
+ .intro{padding-top:336px}
+ .identity .eyebrow{font-size:9px}
+ .identity h1{margin:9px 0 14px}
+}
+@media(max-width:779px) and (max-height:500px){
+ .focus-mode #settings{left:12px;bottom:18px;right:auto}
+ .focus-mode .controls{left:auto;right:12px;bottom:18px}
+ .focus-mode #settings label{gap:4px}
+ .focus-mode #settings input{width:80px}
+}
+@media(max-width:580px) and (max-height:500px){.focus-mode #settings{bottom:73px}}
